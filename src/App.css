@@ -1,0 +1,202 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+/* Square/button styles for the Tic Tac Toe board */
+.btn-square {
+  width: 72px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #e6e6e6;
+  background: rgba(255,255,255,0.02);
+  border: 2px solid #000; /* make border black */
+  border-radius: 8px;
+  margin: 6px;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.btn-square:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* X player styling (warm) */
+.btn-square.player-x {
+  color: #ff6b6b;
+  background: linear-gradient(180deg, rgba(255,107,107,0.06), rgba(255,107,107,0.02));
+  border: 2px solid #000; /* keep border black for player-specific variants */
+}
+.btn-square.player-x:hover {
+  background: linear-gradient(180deg, rgba(255,107,107,0.12), rgba(255,107,107,0.04));
+}
+
+/* O player styling (cool) */
+.btn-square.player-o {
+  color: #3db5ff;
+  background: linear-gradient(180deg, rgba(61,181,255,0.05), rgba(61,181,255,0.02));
+  border: 2px solid #000; /* keep border black for player-specific variants */
+}
+.btn-square.player-o:hover {
+  background: linear-gradient(180deg, rgba(61,181,255,0.10), rgba(61,181,255,0.03));
+}
+
+/* small responsive tweak */
+@media (max-width: 420px) {
+  .btn-square {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    margin: 4px;
+  }
+}
+
+/* Board layout */
+.board-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Game board container to improve contrast */
+.game-board {
+  display: inline-block;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+/* Layout: center the board and place history in a right-side sidebar */
+.game {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 100%;
+}
+
+.game-info {
+  width: 260px;
+  position: fixed;
+  right: 24px;
+  top: 140px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 28px rgba(2,6,23,0.12);
+  backdrop-filter: blur(6px);
+}
+
+.game-info ol {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.game-info li {
+  margin: 0.6rem 0;
+}
+
+/* Responsive: on small screens move history below the board */
+@media (max-width: 900px) {
+  .game {
+    flex-direction: column;
+    align-items: center;
+  }
+  .game-info {
+    position: static;
+    width: auto;
+    box-shadow: none;
+    backdrop-filter: none;
+    margin-top: 1.25rem;
+  }
+}
+
+/* Modal for winner */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,23,0.6);
+  z-index: 9999;
+  padding: 1.25rem;
+}
+.modal {
+  max-width: 420px;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 12px 48px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.modal-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.6rem;
+  color: #ffd166;
+}
+.modal-sub {
+  margin: 0 0 1rem 0;
+  color: #d6dbff;
+}
+.modal-actions {
+  display: flex;
+  justify-content: center;
+}
+.modal-btn {
+  background: #111827;
+  color: #fff;
+  border: 2px solid #000;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.modal-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+}
